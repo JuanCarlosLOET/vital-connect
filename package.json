@@ -12,7 +12,7 @@
     "url": "git+https://github.com/JuanCarlosLOET/vital-connect.git"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/JuanCarlosLOET/vital-connect/issues"
   },
