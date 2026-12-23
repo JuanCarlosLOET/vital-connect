@@ -1,8 +1,6 @@
 import { isValidSeverity, SEVERITY } from './severity.js';
 import { Location } from './location.js';
 
-const DiagnosticSymbol = Symbol('Diagnostic');
-
 export class Diagnostic {
   constructor(options = {}) {
     const { code, message, location, severity, context, timestamp } = options;
@@ -21,7 +19,6 @@ export class Diagnostic {
       );
     }
 
-    this[DiagnosticSymbol] = true;
     this.code = code;
     this.message = message;
     this.severity = severity;
@@ -71,7 +68,9 @@ export class Diagnostic {
 }
 
 export function isDiagnostic(diagnosticObj) {
-  return (
-    diagnosticObj && diagnosticObj instanceof Diagnostic && diagnosticObj[DiagnosticSymbol] === true
-  );
+  return diagnosticObj instanceof Diagnostic;
+}
+
+export function createDiagnostic(options) {
+  return new Diagnostic(options);
 }

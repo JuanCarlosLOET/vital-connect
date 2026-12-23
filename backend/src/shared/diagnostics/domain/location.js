@@ -1,10 +1,7 @@
-const LocationSymbol = Symbol('Location');
-
 export class Location {
   constructor(data = {}) {
     const { service, component, operation, metadata = {} } = data;
 
-    this[LocationSymbol] = true;
     this.service = service || 'unknown'; // Nombre del servicio/módulo;
     this.component = component || 'unknown'; // Componente específico (ej: 'tcp-connection', 'hl7-parser')
     this.operation = operation || 'unknown'; // Operación en curso (ej: 'connect', 'parse', 'process')
