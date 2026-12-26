@@ -48,7 +48,7 @@ export class Diagnostic {
   static fromError(error, options = {}) {
     return new Diagnostic({
       code: options.code || error.code || 'Error',
-      context: { ...options.context, ...error.stack },
+      context: { ...options.context, stack: error.stack },
       message: error.message,
       location: options.location,
       severity: options.severity || 'error'

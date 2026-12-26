@@ -5,46 +5,6 @@ const msg =
 import { log } from 'console';
 import pino from 'pino';
 
-const defaults = {
-  level: 'info',
-  redact: {
-    paths: ['*.patientName', '*.patientId']
-  },
-  transport: {
-    target: 'pino-pretty',
-    options: {
-      colorize: true,
-      translateTime: true
-    }
-  }
-};
+import {createPinoLogger} from "./shared/diagnostics/infraestructure/logger/logger.js"
 
-const custom = {
-  redact: {
-    paths: ['*.patientName2']
-  },
-  transport: {
-    options: {
-      colorize: false
-    }
-  }
-};
-
-function deepMergeObject(...objects) {
-  const newObject = {};
-
-  for (const object of objects) {
-    if (object && Object.getPrototypeOf(object) === Object.prototype) {
-for (const key in object) {
-        if (object.hasOwnProperty(key)) {
-        }
-      }
-    }
-  }
-}
-
-const r = [];
-
-log(Object.getPrototypeOf(defaults) === Object.prototype);
-
-/* eslint-enable  */
+createPinoLogger({aaa:5})
