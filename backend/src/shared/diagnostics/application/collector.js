@@ -31,10 +31,10 @@ export class DiagnosticCollector {
       rules,
       category = 'unknown',
       sink = null,
-      buffer
+      buffer = false
     } = options;
 
-    if (isValidPolicy(policy)) {
+    if (!isValidPolicy(policy)) {
       throw new Error(
         `Invalid policy: ${policy}. Must be one of: ${Object.values(SEVERITY_POLICY).join(', ')}`
       );
@@ -71,6 +71,7 @@ export class DiagnosticCollector {
       severity
     });
 
+    this.#emit(diagnostic);
     this.#collector.push(resolvedDiagnostic);
   }
 
@@ -95,5 +96,7 @@ export class DiagnosticCollector {
   }
 
   //TODO: Definir el proceso de emisión de mensaje y librería
-  #emit() {}
+  #emit(diagnostic) {
+    this.#sink.emit(diagnostic);
+  }
 }

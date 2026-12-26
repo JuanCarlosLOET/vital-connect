@@ -10,5 +10,11 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "^26.6.12"
+  },
+  "imports": {
+    "#shared/*": "./src/shared/*"
+  },
+  "dependencies": {
+    "pino": "^10.4.0"
   }
 }

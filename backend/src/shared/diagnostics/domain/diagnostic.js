@@ -3,7 +3,7 @@ import { Location } from './location.js';
 
 export class Diagnostic {
   constructor(options = {}) {
-    const { code, message, location, severity, context, timestamp } = options;
+    const { code, message, location, severity, context, occurredAt } = options;
 
     if (!code || typeof code !== 'string') {
       throw new Error('Diagnostic code is required and must be a string');
@@ -24,7 +24,7 @@ export class Diagnostic {
     this.severity = severity;
     this.location = location instanceof Location ? location : new Location(location);
     this.context = Object.freeze({ ...context });
-    this.timestamp = timestamp || new Date().toISOString();
+    this.occurredAt = occurredAt || new Date().toISOString();
 
     Object.freeze(this);
   }
@@ -62,7 +62,7 @@ export class Diagnostic {
       severity: this.severity,
       location: this.location,
       context: this.context,
-      timestamp: this.timestamp
+      occurredAt: this.occurredAt
     });
   }
 }

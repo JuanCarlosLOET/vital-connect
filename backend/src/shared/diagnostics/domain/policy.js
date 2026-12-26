@@ -4,5 +4,5 @@ export const SEVERITY_POLICY = Object.freeze({
 });
 
 export function isValidPolicy(policy) {
-  return Object.values(POLICY).includes(policy);
+  return Object.values(SEVERITY_POLICY).includes(policy);
 }
