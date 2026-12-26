@@ -5,7 +5,7 @@ import {
   normalizeRules,
   SEVERITY,
   createDiagnostic,
-  Diagnostic
+  Diagnostic,
 } from '../domain/index.js';
 
 function resolveSeverity(diagnostic, policy, rules) {
@@ -13,7 +13,10 @@ function resolveSeverity(diagnostic, policy, rules) {
     return SEVERITY.FATAL;
   }
 
-  if (policy === SEVERITY_POLICY.STRICT && rules.strictPromoted.has(diagnostic.code)) {
+  if (
+    policy === SEVERITY_POLICY.STRICT &&
+    rules.strictPromoted.has(diagnostic.code)
+  ) {
     return SEVERITY.ERROR;
   }
 
@@ -22,7 +25,6 @@ function resolveSeverity(diagnostic, policy, rules) {
 
 export class DiagnosticCollector {
   #collector = [];
-  #category;
   #sink;
 
   constructor(options = {}) {
@@ -31,21 +33,22 @@ export class DiagnosticCollector {
       rules,
       category = 'unknown',
       sink = null,
-      buffer = false
+      buffer = false,
     } = options;
 
     if (!isValidPolicy(policy)) {
       throw new Error(
-        `Invalid policy: ${policy}. Must be one of: ${Object.values(SEVERITY_POLICY).join(', ')}`
+        `Invalid policy: ${policy}. Must be one of: ${Object.values(SEVERITY_POLICY).join(', ')}`,
       );
     }
 
     if (typeof category !== 'string') {
-      throw new Error('category is required and must be a string');
+      throw new Error(
+        'category is required and must be a string',
+      );
     }
 
     this.policy = policy;
-    this.#category = category;
     this.#sink = sink;
     this.rules = normalizeRules(rules);
     this.buffer = Boolean(buffer);
@@ -64,11 +67,15 @@ export class DiagnosticCollector {
       throw new TypeError('Invalid diagnostic object.');
     }
 
-    const severity = resolveSeverity(diagnostic, this.policy, this.rules);
+    const severity = resolveSeverity(
+      diagnostic,
+      this.policy,
+      this.rules,
+    );
 
     const resolvedDiagnostic = createDiagnostic({
       ...diagnostic,
-      severity
+      severity,
     });
 
     this.#emit(diagnostic);

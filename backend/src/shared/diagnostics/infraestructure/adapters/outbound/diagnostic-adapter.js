@@ -6,7 +6,7 @@ export class DiagnosticAdapter extends DiagnosticPort {
   #logger;
 
   constructor(logger) {
-    if (isLogger(logger)) {
+    if (!isLogger(logger)) {
       throw new TypeError(
         'Expected a valid Logger instance',
       );
