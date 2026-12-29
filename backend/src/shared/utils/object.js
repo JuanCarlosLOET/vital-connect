@@ -15,10 +15,7 @@ export function deepMergeObject(...objects) {
     }
     for (const [key, value] of Object.entries(object)) {
       if (isPlainObject(value)) {
-        newObject[key] = deepMergeObject(
-          newObject[key] ?? {},
-          value,
-        );
+        newObject[key] = deepMergeObject(newObject[key] ?? {}, value);
       } else {
         newObject[key] = value;
       }
@@ -26,4 +23,18 @@ export function deepMergeObject(...objects) {
   }
 
   return newObject;
+}
+
+export function deepFreeze(value) {
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  Object.freeze(value);
+
+  for (const nestedValue of Object.values(value)) {
+    deepFreeze(nestedValue);
+  }
+
+  return value;
 }
