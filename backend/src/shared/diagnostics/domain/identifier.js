@@ -6,7 +6,7 @@ export class DiagnosticIdentifier {
 
   constructor(value) {
     if (!isString(value) || !COMPONENT_REGEX.test(value)) {
-      throw new TypeError('Invalid identifier');
+      throw new TypeError(`Invalid component identifier: "${value}".`);
     }
 
     this.#value = value;

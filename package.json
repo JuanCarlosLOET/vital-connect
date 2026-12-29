@@ -6,7 +6,9 @@
   "directories": {
     "doc": "docs"
   },
-  "scripts": {},
+  "scripts": {
+    "test:backend:diagnostics": "npm run test:diagnostics -w backend"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JuanCarlosLOET/vital-connect.git"
