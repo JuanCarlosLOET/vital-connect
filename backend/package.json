@@ -12,7 +12,8 @@
     "@types/node": "^26.6.12"
   },
   "imports": {
-    "#shared/*": "./src/shared/*"
+    "#shared/*": "./src/shared/*",
+    "#utils/*": "./src/shared/utils/*"
   },
   "dependencies": {
     "pino": "^10.4.0"

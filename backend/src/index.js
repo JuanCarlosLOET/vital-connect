@@ -4,5 +4,10 @@ const msg =
 
 import { log } from 'console';
 
+import { createDiagnostic, isDiagnostic } from "./shared/diagnostics/domain/diagnostic.js"
 
-import {collector} from "./shared/diagnostics/diagnostic-module.js"
+try{
+const d = createDiagnostic({message:"message", severity:"info"})
+}catch(e){
+  log(e.message)
+}

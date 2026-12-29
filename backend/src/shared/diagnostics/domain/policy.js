@@ -1,8 +1,8 @@
 export const SEVERITY_POLICY = Object.freeze({
   STRICT: 'strict',
-  LENIENT: 'lenient'
+  LENIENT: 'lenient',
 });
 
 export function isValidPolicy(policy) {
-  return Object.values(SEVERITY_POLICY).includes(policy);
+  return Object.hasOwn(SEVERITY_POLICY, policy);
 }

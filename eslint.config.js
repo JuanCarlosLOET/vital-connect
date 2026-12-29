@@ -4,7 +4,7 @@ import globals from 'globals';
 export default [
   // Directorios que ESLint debe ignorar.
   {
-    ignores: ['**/node_modules/**', '**/docs/**']
+    ignores: ['**/node_modules/**', '**/docs/**'],
   },
 
   // Reglas generales de JavaScript.
@@ -16,18 +16,24 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: globals.nodeBuiltin
+      globals: globals.nodeBuiltin,
     },
     rules: {
       'no-console': 'off',
       'no-unused-vars': [
         'warn',
+        'error',
         {
           argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_'
-        }
-      ]
-    }
+          varsIgnorePattern: '^_',
+        },
+        {
+          vars: 'all',
+          args: 'after-used',
+          caughtErrors: 'all',
+        },
+      ],
+    },
   },
 
   // Frontend: entorno de navegador.
@@ -36,16 +42,16 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: globals.browser
+      globals: globals.browser,
     },
     rules: {
       'no-unused-vars': [
         'warn',
         {
           argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_'
-        }
-      ]
-    }
-  }
+          varsIgnorePattern: '^_',
+        },
+      ],
+    },
+  },
 ];

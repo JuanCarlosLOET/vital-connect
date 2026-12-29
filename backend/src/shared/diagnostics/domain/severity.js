@@ -1,21 +1,32 @@
+import { win32 } from 'path/win32';
+
 export const SEVERITY = Object.freeze({
   INFO: 'info',
   WARNING: 'warning',
   ERROR: 'error',
-  FATAL: 'fatal'
+  FATAL: 'fatal',
 });
 
-const SEVERITY_ORDER = {
-  [SEVERITY.INFO]: 10,
-  [SEVERITY.WARNING]: 20,
-  [SEVERITY.ERROR]: 30,
-  [SEVERITY.FATAL]: 40
+const SEVERITY_PRIORITY = {
+  [SEVERITY.INFO]: 1,
+  [SEVERITY.WARNING]: 2,
+  [SEVERITY.ERROR]: 3,
+  [SEVERITY.FATAL]: 4,
 };
 
-export function getSeverityOrder(level) {
-  return SEVERITY_ORDER[level];
+export function valideSeverity(severity) {
+  const validSeverities = Object.values(SEVERITY);
+
+  if (!validSeverities.includes(severity)) {
+    throw new TypeError(
+      `Invalid severity: ${severity}. Must be one of: ${validSeverities.join(', ')}`,
+    );
+  }
 }
 
-export function isValidSeverity(severity) {
-  return Object.hasOwn(SEVERITY, severity);
+export function isSeverityAtLeast(level, threshold) {
+  valideSeverity(level);
+  valideSeverity(threshold);
+
+  return SEVERITY_PRIORITY[level] >= SEVERITY_PRIORITY[threshold];
 }
