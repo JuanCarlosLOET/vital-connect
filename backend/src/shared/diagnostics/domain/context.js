@@ -2,8 +2,8 @@ import {
   isNonEmptyString,
   isPlainObject,
   isSerializable,
+  deepFreeze,
 } from '#utils/index.js';
-import { log } from 'console';
 
 const OPERATION_REGEX = /^[a-zA-Z0-9_.-]+$/;
 const UUID_V4_REGEX =
@@ -95,7 +95,9 @@ export class DiagnosticContext {
     this.#operation = data.operation;
     this.#correlationId = data.correlationId;
     this.#executionId = data.executionId;
-    this.#attributes = data.attributes;
+    this.#attributes = deepFreeze({
+      ...(data.attributes ?? {}),
+    });
     this.#data = data;
   }
 
@@ -121,7 +123,9 @@ export class DiagnosticContext {
 
   with(attributes = {}) {
     return new DiagnosticContext({
-      ...this,
+      operation: this.#operation,
+      correlationId: this.#correlationId,
+      executionId: this.#executionId,
       attributes: { ...this.#attributes, ...attributes },
     });
   }
@@ -137,12 +141,12 @@ export class DiagnosticContext {
 }
 
 export function resolveContext(context) {
-  if (context instanceof DiagnosticContext) {
-    return context;
+  if (context == null) {
+    return null;
   }
 
-  if (context == null) {
-    return new DiagnosticContext({});
+  if (context instanceof DiagnosticContext) {
+    return context;
   }
 
   if (!isPlainObject(context)) {
