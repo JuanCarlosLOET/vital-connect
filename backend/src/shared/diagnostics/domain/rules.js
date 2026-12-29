@@ -13,7 +13,9 @@ function toSet(value, name) {
     return new Set(value);
   }
 
-  throw new TypeError(`createRules: "${name}" must be a Set, Array, undefined or null`);
+  throw new TypeError(
+    `createRules: "${name}" must be a Set, Array, undefined or null`,
+  );
 }
 
 export function createSeverityRules(input = {}) {
@@ -27,7 +29,7 @@ export function createSeverityRules(input = {}) {
   return {
     [severityRulesSymbol]: true,
     fatal,
-    strictPromoted
+    strictPromoted,
   };
 }
 
@@ -42,7 +44,7 @@ export function normalizeRules(rules) {
     return EMPTY_RULES;
   }
 
-  if (isSeverityRules(rules)) {
+  if (!isSeverityRules(rules)) {
     throw new TypeError('Invalid severity rules.');
   }
 
